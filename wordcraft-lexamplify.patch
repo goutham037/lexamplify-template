@@ -292,6 +292,33 @@ index b2e698c..84b87b8 100644
          // Store changed preferences straight away: a reload or closed tab runs no exit code (#2132).
          if let Some(json) = self.prefs.changed(&self.app) {
              match local_storage() {
+diff --git a/crates/fonts/src/fontdb.rs b/crates/fonts/src/fontdb.rs
+index 798ec6a..9d1b038 100644
+--- a/crates/fonts/src/fontdb.rs
++++ b/crates/fonts/src/fontdb.rs
+@@ -38,6 +38,22 @@ static BUNDLED: &[&[u8]] = &[
+     include_bytes!("../../../assets/fonts/Inter-Medium.ttf"),
+     include_bytes!("../../../assets/fonts/Inter-SemiBold.ttf"),
+     include_bytes!("../../../assets/fonts/JetBrainsMono-Regular.ttf"),
++    // Indic + Arabic coverage so drafts written in Indian languages (and Urdu /
++    // Arabic) render in the editor instead of .notdef boxes. These families match
++    // the names in `script::script_fallbacks` / `RTL_FALLBACKS`, so the coverage
++    // fallback in `loaded_fallback` picks them for their scripts. Web builds have
++    // no system fonts, so these bundled faces are the only source there.
++    include_bytes!("../../../assets/fonts/NotoSansDevanagari-Regular.ttf"),
++    include_bytes!("../../../assets/fonts/NotoSansDevanagari-Bold.ttf"),
++    include_bytes!("../../../assets/fonts/NotoSansBengali-Regular.ttf"),
++    include_bytes!("../../../assets/fonts/NotoSansTamil-Regular.ttf"),
++    include_bytes!("../../../assets/fonts/NotoSansTelugu-Regular.ttf"),
++    include_bytes!("../../../assets/fonts/NotoSansKannada-Regular.ttf"),
++    include_bytes!("../../../assets/fonts/NotoSansMalayalam-Regular.ttf"),
++    include_bytes!("../../../assets/fonts/NotoSansGujarati-Regular.ttf"),
++    include_bytes!("../../../assets/fonts/NotoSansGurmukhi-Regular.ttf"),
++    include_bytes!("../../../assets/fonts/NotoSansOriya-Regular.ttf"),
++    include_bytes!("../../../assets/fonts/NotoNaskhArabic-Regular.ttf"),
+ ];
+ 
+ #[derive(Clone)]
 diff --git a/crates/ui-egui/src/backstage.rs b/crates/ui-egui/src/backstage.rs
 index 1bcda16..04e18af 100644
 --- a/crates/ui-egui/src/backstage.rs

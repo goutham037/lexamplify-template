@@ -38,6 +38,15 @@ jobs:
           grep -q "crate::bridge::pump" apps/wordcraft-web/src/web.rs && echo "pump wired"
           grep -q "show_discord: false" crates/ui-egui/src/lib.rs && echo "discord off"
           grep -q "0x25, 0x63, 0xC9" crates/ui-egui/src/theme.rs && echo "slate pro accent"
+          echo "--- bundle Indic + Arabic fonts (so non-Latin drafts render, not .notdef boxes) ---"
+          cp ../wordcraft-fonts/*.ttf assets/fonts/
+          echo "noto faces copied: $(ls assets/fonts/ | grep -c '^Noto')"
+          grep -q "NotoSansDevanagari-Regular.ttf" crates/fonts/src/fontdb.rs && echo "fontdb references Noto"
+          grep -q "NotoNaskhArabic-Regular.ttf" crates/fonts/src/fontdb.rs && echo "fontdb references Arabic"
+          for n in NotoSansDevanagari-Regular NotoSansDevanagari-Bold NotoSansBengali-Regular NotoSansTamil-Regular NotoSansTelugu-Regular NotoSansKannada-Regular NotoSansMalayalam-Regular NotoSansGujarati-Regular NotoSansGurmukhi-Regular NotoSansOriya-Regular NotoNaskhArabic-Regular; do
+            test -f "assets/fonts/$n.ttf" || { echo "MISSING font assets/fonts/$n.ttf"; exit 1; }
+          done
+          echo "all 11 noto faces present"
 
       - uses: dtolnay/rust-toolchain@stable
         with:
